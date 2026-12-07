@@ -12,6 +12,10 @@ registry.register(tools.math.add, collection="math")
 registry.register(tools.math.divide, collection="math")
 registry.register(tools.math.subtract, collection="math")
 registry.register(tools.math.multiply, collection="math")
+registry.register(tools.math.sin, collection="math")
+registry.register(tools.math.cos, collection="math")
+registry.register(tools.math.tan, collection="math")
+
 
 registry.register(tools.file.write_file, collection="file")
 registry.register(tools.file.read_file, collection="file")

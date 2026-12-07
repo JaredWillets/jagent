@@ -15,7 +15,11 @@ class OllamaModel(BaseModel):
         self.parameters = config.parameters
 
         self.model_name = config.name
-        self.system_prompt = "Use tools when a relevant tool is present. The user can only respond with the ask_user tool. Do not lie or hallucinate, trust information only from tools not from memory."
+        self.system_prompt = \
+            "Use tools when a relevant tool is present." \
+            "The user can only respond with the ask_user tool. " \
+            "Do not lie or hallucinate, trust information only from tools not from memory." \
+            "Always verify your response properly answers the question before ending."
 
     def addSystemPrompt(self, conversation: Conversation):
         conversation.add(content=self.system_prompt, role = "system")
