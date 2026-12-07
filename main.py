@@ -1,0 +1,40 @@
+from scripts.model_providers import OllamaModel
+from scripts import tools
+from scripts.tools import ToolRegistry, ask_user, get_datetime
+from scripts.conversations import Conversation
+from scripts.config import Config
+import json
+
+conversation = Conversation()
+
+registry = ToolRegistry()
+
+registry.register(tools.math.add, collection="math")
+registry.register(tools.math.divide, collection="math")
+registry.register(tools.math.subtract, collection="math")
+registry.register(tools.math.multiply, collection="math")
+
+registry.register(tools.file.write_file, collection="file")
+
+registry.register(tools.ask_user)
+registry.register(tools.get_datetime)
+
+config = Config("config.json")
+
+model = OllamaModel(config.models.ollama['gemma4:12b'])
+
+model.addSystemPrompt(conversation)
+
+while True:
+    try:
+        prompt = input("> ")
+    except EOFError:
+        break
+    except KeyboardInterrupt:
+        break
+    if prompt == "/bye":
+        break
+
+    model.sendPrompt(prompt, registry=registry, conversation=conversation)
+
+print("Bye!")
