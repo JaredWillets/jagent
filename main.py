@@ -1,9 +1,8 @@
 from scripts.model_providers import OllamaModel
 from scripts import tools
-from scripts.tools import ToolRegistry, ask_user, get_datetime
+from scripts.tools import ToolRegistry
 from scripts.conversations import Conversation
 from scripts.config import Config
-import json
 
 conversation = Conversation()
 
@@ -15,13 +14,14 @@ registry.register(tools.math.subtract, collection="math")
 registry.register(tools.math.multiply, collection="math")
 
 registry.register(tools.file.write_file, collection="file")
+registry.register(tools.file.read_file, collection="file")
 
 registry.register(tools.ask_user)
 registry.register(tools.get_datetime)
 
 config = Config("config.json")
 
-model = OllamaModel(config.models.ollama['gemma4:12b'])
+model = OllamaModel(config.models.ollama["gemma4:12b"])
 
 model.addSystemPrompt(conversation)
 
