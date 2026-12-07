@@ -20,14 +20,19 @@ registry.register(tools.math.tan, collection="math")
 registry.register(tools.file.write_file, collection="file")
 registry.register(tools.file.read_file, collection="file")
 registry.register(tools.file.delete_file, collection="file")
+registry.register(tools.file.append_file, collection="file")
 registry.register(tools.file.list_files, collection="file")
 
 registry.register(tools.ask_user)
 registry.register(tools.get_datetime)
+registry.register(tools.python)
+registry.register(tools.shell)
 
 config = Config("config.json")
 
-model = OllamaModel(config.models.ollama["gemma4:12b"])
+system_prompt = open("workspace/agent.md", "r").read() + "\n# Memories" + open("workspace/memory.md", "r").read()
+
+model = OllamaModel(config.models.ollama["gemma4:12b"], system_prompt)
 
 model.addSystemPrompt(conversation)
 
