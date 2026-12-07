@@ -15,6 +15,8 @@ registry.register(tools.math.multiply, collection="math")
 
 registry.register(tools.file.write_file, collection="file")
 registry.register(tools.file.read_file, collection="file")
+registry.register(tools.file.delete_file, collection="file")
+registry.register(tools.file.list_files, collection="file")
 
 registry.register(tools.ask_user)
 registry.register(tools.get_datetime)
