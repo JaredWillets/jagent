@@ -1,4 +1,4 @@
-from ..base import Tool
+from .._base import Tool
 
 def func(dividend: float, divisor:float) -> float:
     return dividend/divisor

@@ -1,4 +1,4 @@
-from ..base import Tool
+from .._base import Tool
 import os
 
 def func() -> str:

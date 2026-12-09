@@ -1,4 +1,4 @@
-from ..base import Tool
+from .._base import Tool
 
 def func(factor_a: float, factor_b:float) -> float:
     return factor_a*factor_b

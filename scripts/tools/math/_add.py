@@ -1,4 +1,4 @@
-from ..base import Tool
+from .._base import Tool
 
 def func(addend_a: float, addend_b:float) -> float:
     return addend_a+addend_b

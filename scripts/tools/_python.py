@@ -1,4 +1,4 @@
-from .base import Tool
+from ._base import Tool
 
 def func(script: str) -> str:
     """Run a custom python script"""

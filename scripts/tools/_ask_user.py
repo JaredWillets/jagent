@@ -1,4 +1,4 @@
-from .base import Tool
+from ._base import Tool
 
 def func(prompt: str) -> str:
     """Ask the user for more information"""

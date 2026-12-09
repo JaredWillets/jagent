@@ -1,12 +1,12 @@
-from ..base import Tool
+from .._base import Tool
 import math
 
 def func(theta: float) -> float:
-    return math.sin(theta)
+    return math.tan(theta)
 
-sin = Tool(
-    name="sin",
-    description="Find the sin of a number",
+tan = Tool(
+    name="tan",
+    description="Find the tan of a number",
     parameters = {
         "type":"object",
         "properties": {

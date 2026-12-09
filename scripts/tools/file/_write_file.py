@@ -1,14 +1,14 @@
-from ..base import Tool
+from .._base import Tool
 import os
 
 def func(filename, content) -> str:
-    with open(os.path.join("workspace", filename), 'a') as f:
+    with open(os.path.join("workspace", filename), 'w') as f:
         f.write(content)
-    return "File appended."
+    return "File written."
 
-append_file = Tool(
-    name="append_file",
-    description="Append content to a workspace file",
+write_file = Tool(
+    name="write_file",
+    description="Writes content to a workspace file",
     parameters = {
         "type":"object",
         "properties":{

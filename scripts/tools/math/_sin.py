@@ -1,12 +1,12 @@
-from ..base import Tool
+from .._base import Tool
 import math
 
 def func(theta: float) -> float:
-    return math.cos(theta)
+    return math.sin(theta)
 
-cos = Tool(
-    name="cos",
-    description="Find the cos of a number",
+sin = Tool(
+    name="sin",
+    description="Find the sin of a number",
     parameters = {
         "type":"object",
         "properties": {

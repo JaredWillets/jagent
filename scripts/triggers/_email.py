@@ -3,8 +3,9 @@ import email
 from mail.policy import default
 import queue
 import threading
+from ._base import _Trigger
 
-class EmailTrigger():
+class EmailTrigger(_Trigger):
     def __init__(self, trigger_manager, username, password, host, system_prompt, mailbox = "INBOX"):
         self.username = username
         self.password = password
