@@ -1,5 +1,5 @@
-from .base import BaseModel
-from ..tools.base import Tool, ToolCall
+from ._base import BaseModel
+from ..tools._base import Tool, ToolCall
 from ..conversations import Conversation
 from ..config import OllamaModel as OllamaModelConfig
 

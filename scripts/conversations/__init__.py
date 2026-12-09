@@ -1,1 +1,1 @@
-from .base import Conversation
+from ._base import Conversation

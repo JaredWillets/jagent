@@ -4,6 +4,10 @@ from scripts.tools import ToolRegistry
 from scripts.conversations import Conversation
 from scripts.config import Config
 
+class Client:
+    def __init__(self):
+        pass
+
 conversation = Conversation()
 
 registry = ToolRegistry()

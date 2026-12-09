@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from ..tools.base import ToolCall
+from ..tools._base import ToolCall
 
 class Conversation:
 

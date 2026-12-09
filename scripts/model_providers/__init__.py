@@ -1,2 +1,2 @@
-from .ollama import OllamaModel
-from .base import BaseModel
+from ._ollama import OllamaModel
+from ._base import BaseModel

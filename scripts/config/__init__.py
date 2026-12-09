@@ -1,1 +1,1 @@
-from .config import Config, OllamaModel
+from .config import Config, OllamaModel, TriggerManagerConfig

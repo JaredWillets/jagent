@@ -61,6 +61,10 @@ class ModelConfig:
     def __getitem__(self, item):
         return self.providers[item]
 
+class TriggerManagerConfig:
+    def __init__(self, config):
+        pass ## TODO
+
 class Config:
     def __init__(self, config):
         if isinstance(config, str):
@@ -73,4 +77,6 @@ class Config:
 
     def __getitem__(self, item):
         return getattr(self, item)
+
+
 
