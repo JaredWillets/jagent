@@ -68,6 +68,7 @@ class Config:
         self._load_config(config)
 
     def _load_config(self, config):
+        self.system_prompt = open("workspace/agent.md", "r").read() + "\n# Memories" + open("workspace/memory.md", "r").read()
         self.models = ModelConfig(config["models"])
 
     def __getitem__(self, item):

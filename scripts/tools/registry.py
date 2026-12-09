@@ -26,7 +26,10 @@ class ToolRegistry:
     def call(self, registered_name: str, arguments: dict) -> str:
         return self.tools[registered_name].execute(arguments)
 
-    def get_tool(self, registered_name) -> Tool:
-        return self.tools[registered_name]
+    def get_tool(self, registered_name) -> Tool | None:
+        return self.tools[registered_name] if registered_name in self.tools else None
+
+    def __contains__(self, value):
+        return value in self.tools
 
 

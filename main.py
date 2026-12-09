@@ -30,9 +30,7 @@ registry.register(tools.shell)
 
 config = Config("config.json")
 
-system_prompt = open("workspace/agent.md", "r").read() + "\n# Memories" + open("workspace/memory.md", "r").read()
-
-model = OllamaModel(config.models.ollama["gemma4:12b"], system_prompt)
+model = OllamaModel(config.models.ollama["gemma4:12b"], config.system_prompt)
 
 model.addSystemPrompt(conversation)
 

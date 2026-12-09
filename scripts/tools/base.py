@@ -35,16 +35,22 @@ class Tool:
 
 @dataclass
 class ToolCall:
-    tool: Tool
+    tool: str | Tool
     arguments: dict
 
     formatter: Callable[..., str] | None = None
 
     def __str__(self):
         if self.formatter:
-            return self.formatter(formatter)
+            return self.formatter(self.name, self.arguments)
         arg_string = ", ".join(f"{k}={v}" for k,v in self.arguments.items())
-        return f"{self.tool.get_registry_name()}({arg_string})"
+        return f"{self.name}({arg_string})"
 
-    def export(self):
-        pass
+    def __getattr__(self, attr):
+        if attr == "name":
+            return self._get_name()
+        elif attr == "exists":
+            return isinstance(self.tool, Tool)
+
+    def _get_name(self):
+        return self.tool if isinstance(self.tool, str) else self.tool.get_registry_name()

@@ -9,21 +9,20 @@ from ollama import Client, Message
 class OllamaModel(BaseModel):
 
     def __init__(self, config: OllamaModelConfig, system_prompt = ""):
+
         self.client = Client(host=config.host)
-        
         self.think = config.think
         self.parameters = config.parameters
-
         self.model_name = config.name
         self.system_prompt = system_prompt
+
     def addSystemPrompt(self, conversation: Conversation):
         conversation.add(content=self.system_prompt, role = "system")
 
     def sendPrompt(self, prompt: str, registry = None, conversation: Conversation = None):
-        tools = []
-        if registry:
-            tools = self._decode_tools(registry)
+        
         conversation = conversation or Conversation()
+        registry = registry or Registry()
 
         conversation.add(content = prompt, role="user")
 
@@ -34,7 +33,7 @@ class OllamaModel(BaseModel):
                 messages = self._decode_messages(conversation),
                 think = self.think,
                 stream = True,
-                tools=tools,
+                tools=self._decode_tools(registry),
                 options = self.parameters
             )
 
@@ -54,8 +53,13 @@ class OllamaModel(BaseModel):
                 if chunk.message.tool_calls:
                     tool_calls.extend(chunk.message.tool_calls)
 
-            print()
+                if chunk.done:
+                    cached = getattr(chunk, "prompt_eval_cached_count", 0)
+
+                    print(f"\n\n{chunk.prompt_eval_count} in / {chunk.eval_count} out / {cached} cached")
+
             tool_calls = [self._encode_tool_call(call, registry) for call in tool_calls]
+
             conversation.add(
                 role = "assistant",
                 content = content,
@@ -64,13 +68,19 @@ class OllamaModel(BaseModel):
             )
 
             for call in tool_calls:
-                if not registry: break
+
+                if not registry:
+                    conversation.add(role="tool", content="No tool registry defined. Tools cannot be retrieved.")
+                    continue
+
+                if not call.exists:
+                    conversation.add(role="tool", content=f"Could not find tool: {call.name}")
+                    print(f"Could not find tool: {call.name}")
+                    continue
+
                 print(f"\033[32m{call}\033[0m")
                 output = self._execute_tool_call(call)
-                conversation.add({
-                    "role":"tool", 
-                    "content":output
-                })
+                conversation.add(role="tool", content=output)
                 print(f"\033[34m{output}\033[0m")
 
             if not tool_calls:
@@ -94,14 +104,14 @@ class OllamaModel(BaseModel):
 
     def _encode_tool_call(self, call, registry: Registry):
         return ToolCall(
-            tool=registry.get_tool(call.function.name),
+            tool=registry.get_tool(call.function.name) or call.function.name,
             arguments=call.function.arguments
         )
 
     def _decode_tool_call(self, call: ToolCall):
         return Message.ToolCall(
             function=Message.ToolCall.Function(
-                name=call.tool.get_registry_name(),
+                name=call.name,
                 arguments=call.arguments
             )
         )
